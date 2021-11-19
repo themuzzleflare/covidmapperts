@@ -76,7 +76,7 @@ library.add(faHome);
       this.map.addControl(
         new MapboxGeocoder({
           accessToken: mapboxgl.accessToken,
-          zoom: 10,
+          zoom: 0,
           countries: 'au',
           placeholder: 'Search Postcode, Suburb',
           bbox: [139.965, -38.03, 155.258, -27.839],
@@ -194,7 +194,6 @@ library.add(faHome);
     },
     homeButtonClicked() {
       this.map.fitBounds(this.NSW_BOUNDS);
-      this.popup.remove();
     },
   },
   mounted() {
