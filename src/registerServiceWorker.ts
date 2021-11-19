@@ -1,3 +1,5 @@
+// Copyright © 2021 Paul Tavitian
+
 /* eslint-disable no-console */
 
 import { register } from 'register-service-worker';
