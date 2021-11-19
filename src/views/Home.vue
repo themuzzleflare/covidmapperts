@@ -230,6 +230,10 @@ export default class Home extends Vue {}
   font-size: small;
 }
 
+.mapboxgl-ctrl-logo {
+  display: none !important;
+}
+
 .legend {
   background-color: white;
   border-radius: 3px;
