@@ -104,7 +104,7 @@ library.add(faHome);
       this.map.on('load', () => {
         this.map.addSource('lgas', {
           type: 'geojson',
-          data: 'https://gist.githubusercontent.com/themuzzleflare/c0f373cbf2aa57776f9fb936f732acb3/raw/6bfcf1850a5aa545b8670601e0925255722e13ce/lgas.json',
+          data: 'https://gist.githubusercontent.com/themuzzleflare/c0f373cbf2aa57776f9fb936f732acb3/raw/422ad3a2a552ae07c8df06b0b5e1bc3a6fe03f87/lgas.json',
         });
 
         this.map.addLayer(
