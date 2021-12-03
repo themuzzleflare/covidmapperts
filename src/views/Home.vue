@@ -17,9 +17,9 @@
 </template>
 
 <script lang="ts">
-import { Options, Vue } from 'vue-class-component';
+import { defineComponent } from 'vue';
 
-import mapboxgl, { EventData } from 'mapbox-gl';
+import mapboxgl, { EventData, LngLatBoundsLike } from 'mapbox-gl';
 import MapboxGeocoder from '@mapbox/mapbox-gl-geocoder';
 import { MapboxInfoBoxControl } from 'mapbox-gl-infobox';
 import { GeoJsonProperties } from 'geojson';
@@ -29,18 +29,19 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
 library.add(faHome);
 
-@Options({
+export default defineComponent({
+  name: 'Home',
   components: { FontAwesomeIcon },
   data() {
     return {
       map: {} as mapboxgl.Map,
-      hoveredLgaId: null,
+      hoveredLgaId: undefined,
       accessToken:
         'pk.eyJ1IjoidGhlbXV6emxlZmxhcmUiLCJhIjoiY2tzY2ZhdHd5MGc2NTJ1cGkzYzZpN255YSJ9.lqNNVVAqWI6rTyv-30NlPg',
       NSW_BOUNDS: [
         [140, -38],
         [157, -27],
-      ],
+      ] as LngLatBoundsLike,
     };
   },
   methods: {
@@ -84,14 +85,14 @@ library.add(faHome);
           limit: 10,
           marker: {
             color: 'black',
-          },
+          } as unknown as mapboxgl.Marker,
           filter(item) {
             return item.context.some((i) => (
               i.id.split('.').shift() === 'region'
               && i.text === 'New South Wales'
             ));
           },
-          mapboxgl,
+          mapboxgl: mapboxgl as unknown as mapboxgl.Map,
         }),
       );
 
@@ -153,7 +154,7 @@ library.add(faHome);
 
         this.map.on('mousemove', 'lga-fill', (ev: EventData) => {
           if (ev.features.length > 0) {
-            if (this.hoveredLgaId !== null) {
+            if (this.hoveredLgaId !== undefined) {
               this.map.setFeatureState(
                 { source: 'lgas', id: this.hoveredLgaId },
                 { hover: false },
@@ -173,13 +174,13 @@ library.add(faHome);
 
         this.map.on('mouseleave', 'lga-fill', () => {
           this.map.getCanvas().style.cursor = '';
-          if (this.hoveredLgaId !== null) {
+          if (this.hoveredLgaId !== undefined) {
             this.map.setFeatureState(
               { source: 'lgas', id: this.hoveredLgaId },
               { hover: false },
             );
           }
-          this.hoveredLgaId = null;
+          this.hoveredLgaId = undefined;
         });
       });
     },
@@ -199,9 +200,7 @@ library.add(faHome);
   mounted() {
     this.configureMap();
   },
-})
-
-export default class Home extends Vue {}
+});
 </script>
 
 <style lang="scss">
