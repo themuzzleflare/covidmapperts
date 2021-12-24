@@ -2,9 +2,9 @@
 
 <template>
   <div class="home">
-    <div id="map" />
+    <div id="map"/>
     <button id="homeButton" @click="homeButtonClicked">
-      <font-awesome-icon :icon="['fas', 'home']" />
+      <font-awesome-icon :icon="['fas', 'home']"/>
     </button>
     <div id="risk-legend" class="legend">
       <h4>Risk</h4>

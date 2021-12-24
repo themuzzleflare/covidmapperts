@@ -1,7 +1,7 @@
 <!-- Copyright © 2021 Paul Tavitian -->
 
 <template>
-  <Home />
+  <Home/>
 </template>
 
 <script lang="ts">
