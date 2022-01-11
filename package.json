@@ -1,7 +1,10 @@
 {
   "name": "covidmapper",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "description": "COVID-19 Risk Map by LGA for NSW Australia",
+  "license": "MIT",
+  "author": "Paul Tavitian",
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
