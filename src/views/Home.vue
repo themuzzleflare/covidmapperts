@@ -105,7 +105,7 @@ export default defineComponent({
       this.map.on('load', () => {
         this.map.addSource('lgas', {
           type: 'geojson',
-          data: 'https://api.covidmapper.tavitian.cloud/lgas',
+          data: 'https://api.covidmapper.tavitian.net.au/api/lgas',
         });
 
         this.map.addLayer(
